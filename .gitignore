@@ -1,0 +1,32 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+*.xcuserdatad
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# CocoaPods (if ever used)
+Pods/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Xcodegen
+# project.yml is the source of truth — generate the .xcodeproj with
+# `xcodegen generate` after cloning. Keeps the repo free of Xcode churn.
+*.xcodeproj/
+
+# Models (large binary files)
+*.gguf
+
+# Environment
+.env

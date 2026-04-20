@@ -1,0 +1,40 @@
+name: LocalLLM
+options:
+  bundleIdPrefix: com.perfectappstudio
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+packages:
+  LlamaCpp:
+    path: Packages/LlamaCpp
+
+targets:
+  LocalLLM:
+    type: application
+    platform: iOS
+    sources:
+      - LocalLLM
+    resources:
+      - path: LocalLLM/Resources
+    settings:
+      base:
+        SWIFT_OBJC_BRIDGING_HEADER: LocalLLM/App/LocalLLM-Bridging-Header.h
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: false
+        GENERATE_INFOPLIST_FILE: true
+        PRODUCT_BUNDLE_IDENTIFIER: com.perfectappstudio.localllm
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGN_ENTITLEMENTS: LocalLLM/App/LocalLLM.entitlements
+        SWIFT_VERSION: "5.10"
+    dependencies:
+      - package: LlamaCpp
+        product: LlamaCpp
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: Accelerate.framework
