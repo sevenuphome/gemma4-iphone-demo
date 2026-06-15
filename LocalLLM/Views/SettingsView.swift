@@ -13,7 +13,7 @@ struct SettingsView: View {
             List {
                 Section("Model") {
                     LabeledContent("Name", value: "Gemma 4 E2B IT")
-                    LabeledContent("Quantization", value: "Q4_K_M")
+                    LabeledContent("Quantization", value: "Q3_K_S")
                     LabeledContent("Size on disk", value: modelManager.modelSizeOnDisk)
                 }
 
